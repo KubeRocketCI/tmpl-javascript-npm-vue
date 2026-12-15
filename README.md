@@ -1,5 +1,42 @@
-# Vue 3 + TypeScript + Vite
+# tmpl-javascript-npm-vue
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+KubeRocketCI template for a single-page web app built with Vue 3, TypeScript and Vite, served by nginx.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Stack
+
+| Component       | Version                                            |
+| --------------- | -------------------------------------------------- |
+| Node.js (build) | 24 LTS                                             |
+| Vue             | 3                                                  |
+| TypeScript      | 6                                                  |
+| Vite            | 8                                                  |
+| Package manager | npm                                                |
+| Tests           | Vitest, Vue Test Utils, V8 coverage                |
+| Runtime image   | `nginxinc/nginx-unprivileged:1.31-alpine3.23-slim` |
+
+## Scripts
+
+```bash
+npm ci                  # install dependencies
+npm run dev             # dev server with HMR
+npm run build           # type-check and build to dist/
+npm run type-check      # vue-tsc
+npm run lint            # ESLint
+npm run format:check    # Prettier
+npm test                # run the tests
+npm run test:coverage   # tests with coverage
+```
+
+## Docker
+
+The Dockerfile copies the built `dist/`, so build first. nginx listens on port 8080.
+
+```bash
+npm ci && npm run build
+docker build -t tmpl-javascript-npm-vue .
+docker run --rm -p 8080:8080 tmpl-javascript-npm-vue
+```
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
